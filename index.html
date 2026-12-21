@@ -490,8 +490,10 @@
           intentScore:String(payload.intentScore),
           customWatts:String(payload.customWatts)
         });
-        const response = await fetch(WEBHOOK_URL,{method:"POST",body:webhookBody,mode:"no-cors"});
-        if (response.type !== "opaque" && !response.ok) throw new Error(`Submission failed (${response.status})`);
+        const response = await fetch(WEBHOOK_URL,{method:"POST",body:webhookBody});
+        if (!response.ok) throw new Error(`Submission failed (${response.status})`);
+        const receipt = (await response.text()).trim();
+        if (receipt && receipt.toLowerCase() !== "accepted") throw new Error("Submission was not accepted");
         try { localStorage.setItem(submissionDedupeKey, JSON.stringify({fingerprint,submittedAt:Date.now(),leadReference:payload.leadReference})); localStorage.removeItem(projectDraftKey); } catch (_) {}
         form.reset(); updateMarket(); totals(); showFormStep("project"); status.textContent = `Thank you—your request was sent for processing. Your reference is ${payload.leadReference}.`; status.dataset.kind = "success";
         track("lead_submitted", { country_code:selectedCountry, running_watts:payload.runningWatts, recommended_generator_kw:payload.recommendedGeneratorKw, appliance_count:payload.appliances.length, lead_priority:payload.leadPriority, intent_score:payload.intentScore, lead_source:payload.leadSource, acquisition_campaign:payload.acquisitionCampaign, lead_reference:payload.leadReference });
