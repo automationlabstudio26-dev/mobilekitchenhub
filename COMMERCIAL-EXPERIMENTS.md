@@ -159,3 +159,24 @@ Use this log to connect website changes to qualified operator leads and builder 
 3. Mark controlled tests clearly and exclude them from commercial totals.
 4. Track partner outreach, replies, trials, payment status, and won revenue in the commercial pipeline workbook.
 5. Do not change the experiment before its review threshold unless there is a functional, accessibility, privacy, or legal problem.
+
+## Active: UK operator-referral campaign
+
+- **Launched:** 21 December 2026
+- **Audience:** UK street-food markets and trader programmes that receive enquiries from aspiring or early-stage operators
+- **Offer:** A free, optional menu-to-equipment and preliminary power-planning tool; no subscription, required endorsement or applicant-data sharing
+- **Recipients:** Streetfoodish, Real Food Markets / Canopy Market, Buoy Events, Peddler Market and Love Southsea Markets
+- **Landing destination:** Homepage calculator with a unique `utm_source` for each organization
+- **Shared attribution:** `utm_medium=partner_referral`, `utm_campaign=uk_operator_referrals`
+- **Primary success metric:** At least one genuine referred operator starts the calculator and submits a verified project brief
+- **Partner metric:** A positive reply or agreement to share the resource with prospective traders
+- **Guardrails:** Do not claim partnership or endorsement without written agreement; do not send more than one follow-up; exclude controlled tests from all results
+- **Review window:** Review after 14 days or the first attributed genuine brief, whichever occurs first
+
+### Pipeline reliability correction — 21 December 2026
+
+- **Controlled reference:** `MKH-CONTROLLED-TEST-20261221`
+- **Verified result:** Make returned HTTP 200 with `Accepted`, and the matching Gmail notification arrived
+- **Problem found:** The live form used `mode: "no-cors"` even though the Make webhook returns `Access-Control-Allow-Origin: *`; the browser therefore treated successful and failed responses as opaque
+- **Correction:** Use a normal cross-origin request, require an HTTP success response and validate Make's `Accepted` receipt before displaying submission success
+- **Commercial status:** The controlled record is a test, not a lead, customer or revenue
